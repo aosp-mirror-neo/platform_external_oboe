@@ -27,7 +27,6 @@
 #include <thread>
 #endif // DEBUG_CLOSE_RACE
 #include <vector>
-#include <common/AudioClock.h>
 
 #include "oboe/AudioClock.h"
 #include "util/WaveFileWriter.h"

@@ -1,0 +1,78 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["external_oboe_license"],
+}
+
+cc_library_shared {
+    name: "liboboetester",
+    sdk_version: "current",
+    srcs: [
+        "app/src/main/cpp/**/*.cpp",
+    ],
+    include_dirs: [
+        "external/oboe/include",
+        "external/oboe/src",
+        "external/oboe/apps/OboeTester/app/src/main/cpp",
+        "frameworks/av/media/libaaudio/include",
+    ],
+    header_libs: ["jni_headers"],
+    static_libs: [
+        "oboe",
+    ],
+    shared_libs: [
+        "liblog",
+    ],
+    ldflags: ["-Wl,-z,max-page-size=16384"],
+    cflags: [
+        "-Werror",
+        "-Wall",
+        "-fvisibility=hidden",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-DFLOWGRAPH_ANDROID_INTERNAL=0",
+        "-DFLOWGRAPH_OUTER_NAMESPACE=oboe",
+        "-DRESAMPLER_OUTER_NAMESPACE=oboe",
+    ],
+    cpp_std: "c++17",
+    stl: "c++_static",
+}
+
+android_app {
+    name: "OboeTester",
+    sdk_version: "35",
+    min_sdk_version: "28",
+    target_sdk_version: "35",
+    aaptflags: [
+        "--version-code",
+        "111",
+        "--version-name",
+        "2.8.7",
+    ],
+    optimize: {
+        enabled: false,
+    },
+    srcs: ["app/src/main/java/**/*.java"],
+    resource_dirs: ["app/src/main/res"],
+    manifest: "app/src/main/AndroidManifest.xml",
+    jni_libs: ["liboboetester"],
+    use_embedded_native_libs: true,
+    static_libs: [
+        "androidx.core_core-ktx",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.appcompat_appcompat",
+        "androidx.localbroadcastmanager_localbroadcastmanager",
+    ],
+}
