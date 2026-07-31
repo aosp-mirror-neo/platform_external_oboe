@@ -10,7 +10,7 @@ android {
         // products. The current owner of the DrumThumper sample apps on Google Play is Paul McLean,
         // who publishes using the application Id prefix of "com.plausiblesoftware".
         applicationId "com.plausiblesoftware.drumthumper"
-        minSdkVersion 23
+        minSdkVersion 24
         compileSdkVersion 36
         targetSdkVersion 36
         versionCode 2
