@@ -4,7 +4,7 @@ apply plugin: 'kotlin-android'
 android {
     defaultConfig {
         applicationId "com.google.oboe.samples.rhythmgame"
-        minSdkVersion 23
+        minSdkVersion 24
         targetSdkVersion 36
         compileSdkVersion 36
         versionCode 1
